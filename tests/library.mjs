@@ -1,0 +1,50 @@
+import {chromium,firefox} from '../../penko-writer/node_modules/playwright/index.mjs'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+for(const engine of [chromium,firefox]){
+ const browser=await engine.launch()
+ try{
+  const p=await browser.newPage({offline:true,locale:'en-US',viewport:{width:1366,height:800}})
+  const errors=[]
+  p.on('pageerror',e=>{console.log(e.message,e.stack?.slice(0,280));errors.push(e.message)})
+  p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+  p.setDefaultTimeout(4500)
+  await p.goto(pathToFileURL('dist/Penko-Thought.html').href)
+  const click=name=>p.getByRole('button',{name,exact:true}).first().click()
+  const shot=name=>p.screenshot({path:'.checks/'+name+'-'+engine.name()+'.png'})
+  await click('New')
+  await p.getByLabel('Notebook title').fill('Fieldwork')
+  await click('Create notebook')
+  await click('Write')
+  await p.locator('#editor').fill('See [[Observations]]. <script>danger()</script>')
+  await click('+ New page')
+  await p.getByLabel('Page title').fill('Observations')
+  await click('Create page')
+  await click('Links')
+  await p.locator('aside .pageBtn').filter({hasText:'First page'}).waitFor()
+  await click('Observations')
+  await p.getByLabel('Page title').fill('Evidence')
+  await click('Apply')
+  await p.locator('aside .pageBtn').first().click()
+  assert.equal(await p.locator('article .inline').textContent(),'Evidence')
+  assert.equal(await p.locator('article script').count(),0)
+  await click('Library');await click('Save version here')
+  await p.locator('details').waitFor()
+  await p.reload()
+  // The notebook opens again after a refresh, so its versions are already unfolded.
+  await click('Library')
+  await p.locator('details .row button').first().click()
+  await p.locator('article .inline').waitFor()
+  await click('Evidence')
+  await click('Page details')
+  await click('Delete page');await click('Delete')
+  assert.equal(await p.locator('article .inline').count(),0)
+  await click('Undo')
+  await click('Library')
+  await p.getByLabel('Delete version').click()
+  await click('Delete')
+  await p.getByText('No saved versions yet.').waitFor()
+  assert.deepEqual(errors,[])
+  console.log(engine.name(),'library passed')
+ }finally{await browser.close()}
+}

@@ -1,0 +1,45 @@
+import {chromium,firefox} from '../../penko-writer/node_modules/playwright/index.mjs'
+import {pathToFileURL} from 'node:url'
+import assert from 'node:assert/strict'
+for(const engine of [chromium,firefox]){
+ const browser=await engine.launch()
+ try{
+  const p=await browser.newPage({offline:true,locale:'en-US',viewport:{width:1366,height:800}})
+  const errors=[]
+  p.on('pageerror',e=>{console.log(e.message,e.stack?.slice(0,280));errors.push(e.message)})
+  p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+  p.setDefaultTimeout(4500)
+  await p.goto(pathToFileURL('dist/Penko-Thought.html').href)
+  const click=name=>p.getByRole('button',{name,exact:true}).first().click()
+  await click('Planner')
+  const tasks=p.locator('.agendaTask')
+  assert.equal(await tasks.count(),4)
+  await p.getByLabel('New task').fill('Take soil sample')
+  await click('Schedule task')
+  assert.equal(await tasks.count(),1)
+  await p.getByLabel('Take soil sample',{exact:true}).check()
+  assert.match(await p.evaluate(()=>serialize()),/\[x\] Take soil sample @/)
+  await p.getByLabel('View tasks').selectOption('open')
+  await p.getByLabel('Date for Choose plants').fill('2020-01-01')
+  await p.getByLabel('View tasks').selectOption('late')
+  assert.equal(await tasks.count(),1)
+  await click('Next month')
+  await p.getByLabel('New task').fill('Visit orchard')
+  await p.getByLabel('Add to',{exact:true}).selectOption({label:'Weekend plan'})
+  await click('Schedule task')
+  assert.equal(await tasks.count(),1)
+  await p.screenshot({path:'.checks/planner-'+engine.name()+'.png'})
+  await click('Close')
+  await click('Search')
+  await p.getByLabel('Contains',{exact:true}).selectOption('todo')
+  await p.getByLabel('Search notebook').fill('orchard weekend')
+  assert.equal(await p.locator('aside .pageBtn').count(),1)
+  await p.locator('aside .pageBtn').click()
+  await p.getByText('Visit orchard',{exact:true}).waitFor()
+  await p.setViewportSize({width:390,height:780})
+  await click('Pages');await click('Planner')
+  assert.ok(await p.locator('dialog[open]').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+  assert.deepEqual(errors,[])
+  console.log(engine.name(),'planner passed')
+ }finally{await browser.close()}
+}
