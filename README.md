@@ -8,7 +8,7 @@ Open it at [thought.penkosoftware.org](https://thought.penkosoftware.org/).
 
 - **Private by design**: no accounts, no tracking and no uploads. Your notebooks stay on your computer.
 - **Saved as you work**: your notebook is still there after a refresh, with a list of files and a Trash.
-- **Works offline**: the whole app is one HTML file you can keep and open from disk.
+- **Works offline**: after your first visit, the website opens without internet. The whole app is also one HTML file you can keep and open from disk.
 - **Four kinds of page**: notes, boards, study decks and task tables, up to 500 pages in a notebook.
 - **Notes**: write in Markdown, with a split view, lists that continue by themselves, tables, code, highlights, checklists, pictures and references.
 - **Linked pages**: type `[[` and pick a page, or name a new one. Links follow a page when you rename it. Every page lists its backlinks, and the knowledge graph draws the connections.

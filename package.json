@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "vite build --mode test && node tests/browser.mjs && node tests/creative.mjs && node tests/exchange.mjs && node tests/knowledge.mjs && node tests/library.mjs && node tests/navigation.mjs && node tests/planner.mjs && node tests/private.mjs && node tests/productivity.mjs && node tests/editing.mjs && vite build"
+    "test:e2e": "vite build --mode test && node tests/browser.mjs && node tests/creative.mjs && node tests/exchange.mjs && node tests/knowledge.mjs && node tests/library.mjs && node tests/navigation.mjs && node tests/planner.mjs && node tests/private.mjs && node tests/productivity.mjs && node tests/editing.mjs && node tests/offline.mjs && vite build"
   },
   "dependencies": {
     "react": "^19.2.0",

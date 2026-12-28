@@ -4,7 +4,7 @@ import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import {defineConfig,type Plugin,type Rollup} from 'vite'
 
-const policy="default-src 'none'; connect-src 'none'; worker-src blob:; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+const policy="default-src 'none'; connect-src 'none'; worker-src 'self' blob:; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
 
 /** Lets the page run only the scripts it was built with, each named by its hash. */
 function lock(source:string){

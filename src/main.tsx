@@ -4,6 +4,7 @@ import {App} from './App'
 import {spanish,t} from './language'
 import {blankPage,newBook,type Notebook} from './model'
 import {firstPageTitle} from './notebook'
+import {keepOffline} from './offline'
 import {start} from './saving/autosave'
 import {Recovery} from './saving/Recovery'
 import {getState,replaceBook,set} from './store'
@@ -27,3 +28,4 @@ async function open(){
  if(import.meta.env.MODE==='test')void import('../tests/expose')
 }
 void open()
+keepOffline()
