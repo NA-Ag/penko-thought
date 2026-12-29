@@ -1,0 +1,14 @@
+{
+  "name": "Penko Thought",
+  "url": "https://thought.penkosoftware.org/",
+  "code": "https://github.com/NA-Ag/penko-thought",
+  "title": "Penko Thought: free private notebook and mind maps",
+  "description": "Linked notes, mind maps, flashcards and tasks in one free notebook. Works offline, needs no account and keeps your ideas on your device.",
+  "category": "ProductivityApplication",
+  "intro": "A free notebook and whiteboard for your ideas, kept on your own device.",
+  "points": [
+    "Linked notes in Markdown, tables and tasks",
+    "Mind maps and visual boards",
+    "Turn notes into flashcards for study"
+  ]
+}

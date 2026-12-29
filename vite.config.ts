@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import {defineConfig,type Plugin,type Rollup} from 'vite'
+import {website} from './website'
 
 const policy="default-src 'none'; connect-src 'none'; worker-src 'self' blob:; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
 
@@ -26,7 +27,7 @@ function singleFile():Plugin{
    const code=files.find((f):f is Rollup.OutputChunk=>f.type==='chunk'&&f.isEntry)!.code
    const css=files.filter((f):f is Rollup.OutputAsset=>f.type==='asset'&&f.fileName.endsWith('.css')).map(f=>f.source).join('')
    for(const name of Object.keys(bundle))delete bundle[name]
-   for(const fileName of ['index.html','Penko-Thought.html'])this.emitFile({type:'asset',fileName,source:page(code,css)})
+   for(const fileName of ['index.html','Penko-Thought.html'])this.emitFile({type:'asset',fileName,source:fileName==='index.html'?website(page(code,css)):page(code,css)})
   }
  }
 }
